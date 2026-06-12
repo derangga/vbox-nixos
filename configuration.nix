@@ -13,6 +13,9 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+
+    ./modules/security.nix
+    ./modules/users.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -61,11 +64,6 @@
   # services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.vboxuser = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-    initialPassword = "qwerty123";
-  };
 
   # programs.firefox.enable = true;
 
@@ -73,12 +71,8 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     curl
-    fnm
-    gcc
     git
     neovim
-    nixd
-    nixfmt
     wget
   ];
 
@@ -93,15 +87,6 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  services.openssh = {
-    enable = true;
-    ports = [
-      222
-    ];
-    settings = {
-      PermitRootLogin = "no";
-    };
-  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
