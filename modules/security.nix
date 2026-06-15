@@ -25,6 +25,7 @@
     enable = true;
     allowedTCPPorts = [
       80
+      222
       443
     ];
     allowPing = true;
@@ -35,5 +36,11 @@
     enable = true;
     maxretry = 3;
     bantime = "1h";
+    jails = {
+      sshd.settings = {
+        port = "222";
+        mode = "aggressive";
+      };
+    };
   };
 }

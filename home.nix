@@ -22,6 +22,11 @@
       };
     };
 
+    fzf = {
+      enable = true;
+      enableBashIntegration = true;
+    };
+
     lazygit = {
       enable = true;
       enableBashIntegration = true;
